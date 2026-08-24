@@ -35,8 +35,8 @@ export const information: Information = {
 export const impactStats = [
   { label: "Customers in 18 days", value: "42,626" },
   { label: "Gross revenue (CYON)", value: "ETB 843K+" },
-  { label: "Employees reached", value: "17,000+" },
   { label: "Daily PPPoE searches", value: "5,000+" },
+  { label: "Employees reached", value: "17,000+" },
 ];
 
 export const services: Service[] = [
@@ -114,13 +114,22 @@ export const reviews: Review[] = [
 export const projects: Project[] = [
   {
     id: 1,
-    slug: "cyon-choose-your-own-number",
-    title: "Choose Your Own Number (CYON)",
+    slug: "telesim-choose-your-own-number",
+    title: "teleSIM (Choose Your Own Number)",
     subtitle:
       "Solo-built telecom e-commerce & SIM/eSIM activation platform integrating Telebirr, CRM/eCAF, Fayda e-KYC, and Huawei BSS. 42,626 customers and ETB 843K+ revenue in the first 18 days across 30 retail locations.",
     techStack: [
-      "NestJS 11", "Next.js 15", "React 19", "TypeScript", "Prisma",
-      "PostgreSQL", "Telebirr", "CRM/eCAF", "Fayda", "Huawei BSS", "Docker",
+      "NestJS 11",
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Telebirr",
+      "CRM/eCAF",
+      "Fayda",
+      "Huawei BSS",
+      "Docker",
     ],
     imageUrl: "/images/telesim-front-page.jpg",
     accent: "#0d9488",
@@ -132,14 +141,45 @@ export const projects: Project[] = [
         "A full-stack telecommunications e-commerce platform that lets customers select, purchase, and activate their own mobile phone numbers (physical SIM & eSIM), with a complete operations/admin backend for stock, orders, payments, deliveries, and SIM lifecycle management. Built and shipped end-to-end as a solo developer. Live at telesim.ethiotelecom.et.",
       role: "Solo Full-Stack Developer",
       techStackTable: [
-        { layer: "Backend", technologies: "NestJS 11, TypeScript, Prisma ORM, PostgreSQL, JWT + Refresh Tokens, Passport, bcrypt" },
-        { layer: "Frontend", technologies: "Next.js 15 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4, shadcn/ui + Radix UI" },
-        { layer: "State & Data", technologies: "TanStack React Query, Jotai, React Context, TanStack Table, React Hook Form + Zod" },
-        { layer: "Auth & RBAC", technologies: "NextAuth, CASL (attribute-based access control), custom Guards & Permissions" },
-        { layer: "Integrations", technologies: "Telebirr Payment Gateway, Ethio Telecom CRM (SOAP/XML), Huawei BSS SOAIF, SMS, Nodemailer, Active Directory, ERP stock import, OSRM routing" },
-        { layer: "Maps & Viz", technologies: "Leaflet, React-Leaflet, Google Maps, Recharts" },
-        { layer: "DevOps", technologies: "Docker, Docker Compose, Jest (unit + e2e), ESLint, Prettier, Cron scheduling" },
-        { layer: "i18n", technologies: "6 languages: Amharic, English, Oromo, Somali, Tigrinya, Afar" },
+        {
+          layer: "Backend",
+          technologies:
+            "NestJS 11, TypeScript, Prisma ORM, PostgreSQL, JWT + Refresh Tokens, Passport, bcrypt",
+        },
+        {
+          layer: "Frontend",
+          technologies:
+            "Next.js 15 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4, shadcn/ui + Radix UI",
+        },
+        {
+          layer: "State & Data",
+          technologies:
+            "TanStack React Query, Jotai, React Context, TanStack Table, React Hook Form + Zod",
+        },
+        {
+          layer: "Auth & RBAC",
+          technologies:
+            "NextAuth, CASL (attribute-based access control), custom Guards & Permissions",
+        },
+        {
+          layer: "Integrations",
+          technologies:
+            "Telebirr Payment Gateway, Ethio Telecom CRM (SOAP/XML), Huawei BSS SOAIF, SMS, Nodemailer, Active Directory, ERP stock import, OSRM routing",
+        },
+        {
+          layer: "Maps & Viz",
+          technologies: "Leaflet, React-Leaflet, Google Maps, Recharts",
+        },
+        {
+          layer: "DevOps",
+          technologies:
+            "Docker, Docker Compose, Jest (unit + e2e), ESLint, Prettier, Cron scheduling",
+        },
+        {
+          layer: "i18n",
+          technologies:
+            "6 languages: Amharic, English, Oromo, Somali, Tigrinya, Afar",
+        },
       ],
       keyFeatures: [
         "Multi-step number-purchase wizard: Service type → KYC → Choose number → Order summary → Review → Telebirr payment → SIM activation",
@@ -182,13 +222,110 @@ export const projects: Project[] = [
   },
   {
     id: 2,
+    slug: "pppoe-customer-account-search",
+    title: "Customer Account Search Portal (PPPoE / AAA)",
+    subtitle:
+      "Internal PPPoE support portal via Huawei AAA SOAP/XML — used by 3,000+ frontline staff for 5,000+ account searches per day, with AES-128-CBC credential decryption, LDAP/AD auth, and full audit logging.",
+    techStack: [
+      "Next.js 14",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "SOAP/XML",
+      "Huawei AAA",
+      "LDAP/AD",
+      "Docker",
+    ],
+    imageUrl: "/images/ppoe-front-page.jpg",
+    accent: "#c2410c",
+    liveUrl: "https://pppoe.ethiotelecom.et",
+    githubUrl: "https://github.com/abenezer7777",
+    featured: true,
+    detail: {
+      overview:
+        "An internal Next.js 14 web application for Ethio Telecom staff to search customer broadband/PPPoE accounts by querying a Huawei AAA SOAP web service, decrypting account passwords, and managing users/audit logs — secured with LDAP (Active Directory) authentication and role-based access control. Scaled to 3,000+ frontline staff and 5,000+ searches per day at pppoe.ethiotelecom.et.",
+      role: "Full-Stack Developer",
+      techStackTable: [
+        {
+          layer: "Frontend",
+          technologies:
+            "Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, shadcn/ui (Radix UI), Lucide icons",
+        },
+        {
+          layer: "Data Layer",
+          technologies:
+            "TanStack React Query, TanStack React Table, React Hook Form, Zod, Recharts",
+        },
+        {
+          layer: "Backend",
+          technologies:
+            "Next.js Route Handlers, NextAuth.js (JWT), Prisma ORM, PostgreSQL",
+        },
+        {
+          layer: "Auth",
+          technologies:
+            "LDAP / Active Directory (ldapjs-client), NextAuth Credentials Provider, bcryptjs",
+        },
+        {
+          layer: "Integration",
+          technologies:
+            "SOAP/XML (Huawei AAA), fast-xml-parser, strong-soap, manual XML envelope crafting, Axios",
+        },
+        {
+          layer: "Security",
+          technologies:
+            "AES-128-CBC decryption (Node.js crypto), RBAC, JWT sessions, IP-based audit tracking",
+        },
+        {
+          layer: "Dev/Deploy",
+          technologies:
+            "Docker (multi-stage), docker-compose, ESLint, ts-node, CSV seeding, mock SOAP servers",
+        },
+      ],
+      keyFeatures: [
+        "Customer Account Search: Query Huawei AAA by account code via SOAP/XML (QueryAAASubscriberBriefInfo); display account code, subscriber type, status with color-coded badges, and decrypted PPPoE password",
+        "Password Decryption: AES-128-CBC decryption (Node.js crypto) for Huawei-format encrypted passwords ({X,Y} prefix + IV + ciphertext hex)",
+        "LDAP/Active Directory Authentication via ldapjs-client with NextAuth.js (JWT, 10-minute session expiry) — no local password storage",
+        "RBAC: ADMIN and STAFF roles with server-side route protection and automatic redirects for unauthorized users",
+        "Admin User Management (CRUD): Full create/read/update/delete with Zod validation, paginated tables, search/filter, safeguards (prevents deleting last admin or self-deletion)",
+        "Audit Logging: Every search, login attempt, and admin action persisted to PostgreSQL with actor ID, IP, timestamp, severity (INFO/WARN/ERROR)",
+        "Data Seeding: CSV-driven bulk import (csv-parse + Prisma upsert) from corporate employee export",
+        "Performance & UX: TanStack React Query caching (5-min stale, 10-min GC), React.memo memoization, 48 reusable UI components, dark/light theme",
+        "Two SOAP integration strategies — library-based client (strong-soap) and hand-crafted XML envelope with fast-xml-parser",
+        "Transactional user deletion — prisma.$transaction to nullify log foreign keys before deleting, preserving audit history",
+      ],
+      architectureHighlights: [
+        "Two SOAP integration strategies for full control over Huawei AAA namespace structure",
+        "Defensive admin safeguards — prevents demoting/deleting last admin and blocks self-deletion",
+        "Transactional user deletion — prisma.$transaction to preserve audit history",
+        "Query caching tuned for audit correctness — retry: false to avoid duplicate audit-log entries",
+        "Production-grade config — secrets via env files, NextAuth secret, decryption key, telemetry disabled in Docker image",
+      ],
+      scaleMetrics: [
+        { label: "Frontline Staff", value: "3,000+" },
+        { label: "Searches / Day", value: "5,000+" },
+        { label: "UI Components", value: "48" },
+        { label: "Subscriber Base", value: "~60M+" },
+      ],
+      deploymentUrl: "https://pppoe.ethiotelecom.et",
+    },
+  },
+  {
+    id: 3,
     slug: "geofenced-attendance-system",
     title: "Geofenced Attendance Management System",
     subtitle:
       "Enterprise geofenced attendance platform for 17,000+ Ethio Telecom employees — GPS/Haversine check-in, LDAP/AD auth, CASL ABAC (7 roles), HR sync, and automated reporting. 33 API endpoints, 13 models, 49 UI components.",
     techStack: [
-      "Next.js 15", "React 19", "TypeScript", "PostgreSQL", "Prisma",
-      "LDAP/AD", "CASL", "Redis", "Docker",
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "LDAP/AD",
+      "CASL",
+      "Redis",
+      "Docker",
     ],
     imageUrl: "/images/attendance-front-page.jpg",
     accent: "#2563eb",
@@ -200,14 +337,44 @@ export const projects: Project[] = [
         "A full-stack, enterprise-grade geofenced employee attendance tracking system built for Ethio Telecom (national telecom operator), featuring GPS-based check-in/out, LDAP/Active Directory authentication, role-based access control, automated reporting, and HR-system synchronization. Accessible to 17,000+ employees.",
       role: "Full-Stack Developer",
       techStackTable: [
-        { layer: "Frontend", technologies: "Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, shadcn/ui (49 components), Radix UI, MUI, Recharts, Leaflet" },
-        { layer: "Backend", technologies: "Next.js Route Handlers (33 API endpoints), Node.js cron workers (node-cron)" },
-        { layer: "Database", technologies: "PostgreSQL, Prisma ORM (14 migrations, 13 models)" },
-        { layer: "Auth & Security", technologies: "NextAuth (JWT), LDAP/Active Directory, CASL ABAC, Redis-backed rate limiting" },
-        { layer: "Caching/Infra", technologies: "Redis (ioredis), Node Cache, Pino structured logging" },
-        { layer: "Data/Export", technologies: "Zod, React Hook Form, TanStack Query, jsPDF, Excel (xlsx), CSV (papaparse)" },
-        { layer: "DevOps", technologies: "Docker (multi-stage, standalone), Docker Compose, PM2, health checks" },
-        { layer: "Timezone", technologies: "Ethiopia timezone (Africa/Addis_Ababa) via date-fns-tz" },
+        {
+          layer: "Frontend",
+          technologies:
+            "Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, shadcn/ui (49 components), Radix UI, MUI, Recharts, Leaflet",
+        },
+        {
+          layer: "Backend",
+          technologies:
+            "Next.js Route Handlers (33 API endpoints), Node.js cron workers (node-cron)",
+        },
+        {
+          layer: "Database",
+          technologies: "PostgreSQL, Prisma ORM (14 migrations, 13 models)",
+        },
+        {
+          layer: "Auth & Security",
+          technologies:
+            "NextAuth (JWT), LDAP/Active Directory, CASL ABAC, Redis-backed rate limiting",
+        },
+        {
+          layer: "Caching/Infra",
+          technologies: "Redis (ioredis), Node Cache, Pino structured logging",
+        },
+        {
+          layer: "Data/Export",
+          technologies:
+            "Zod, React Hook Form, TanStack Query, jsPDF, Excel (xlsx), CSV (papaparse)",
+        },
+        {
+          layer: "DevOps",
+          technologies:
+            "Docker (multi-stage, standalone), Docker Compose, PM2, health checks",
+        },
+        {
+          layer: "Timezone",
+          technologies:
+            "Ethiopia timezone (Africa/Addis_Ababa) via date-fns-tz",
+        },
       ],
       keyFeatures: [
         "GPS-based check-in/check-out using Haversine formula with configurable per-building geofence radius enforcement",
@@ -242,62 +409,6 @@ export const projects: Project[] = [
         { label: "Leave Types", value: "9" },
       ],
       deploymentUrl: "https://attendance.ethiotelecom.et/",
-    },
-  },
-  {
-    id: 3,
-    slug: "pppoe-customer-account-search",
-    title: "Customer Account Search Portal (PPPoE / AAA)",
-    subtitle:
-      "Internal PPPoE support portal via Huawei AAA SOAP/XML — used by 3,000+ frontline staff for 5,000+ account searches per day, with AES-128-CBC credential decryption, LDAP/AD auth, and full audit logging.",
-    techStack: [
-      "Next.js 14", "TypeScript", "Prisma", "PostgreSQL",
-      "SOAP/XML", "Huawei AAA", "LDAP/AD", "Docker",
-    ],
-    imageUrl: "/images/ppoe-front-page.jpg",
-    accent: "#c2410c",
-    liveUrl: "https://pppoe.ethiotelecom.et",
-    githubUrl: "https://github.com/abenezer7777",
-    featured: true,
-    detail: {
-      overview:
-        "An internal Next.js 14 web application for Ethio Telecom staff to search customer broadband/PPPoE accounts by querying a Huawei AAA SOAP web service, decrypting account passwords, and managing users/audit logs — secured with LDAP (Active Directory) authentication and role-based access control. Scaled to 3,000+ frontline staff and 5,000+ searches per day at pppoe.ethiotelecom.et.",
-      role: "Full-Stack Developer",
-      techStackTable: [
-        { layer: "Frontend", technologies: "Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, shadcn/ui (Radix UI), Lucide icons" },
-        { layer: "Data Layer", technologies: "TanStack React Query, TanStack React Table, React Hook Form, Zod, Recharts" },
-        { layer: "Backend", technologies: "Next.js Route Handlers, NextAuth.js (JWT), Prisma ORM, PostgreSQL" },
-        { layer: "Auth", technologies: "LDAP / Active Directory (ldapjs-client), NextAuth Credentials Provider, bcryptjs" },
-        { layer: "Integration", technologies: "SOAP/XML (Huawei AAA), fast-xml-parser, strong-soap, manual XML envelope crafting, Axios" },
-        { layer: "Security", technologies: "AES-128-CBC decryption (Node.js crypto), RBAC, JWT sessions, IP-based audit tracking" },
-        { layer: "Dev/Deploy", technologies: "Docker (multi-stage), docker-compose, ESLint, ts-node, CSV seeding, mock SOAP servers" },
-      ],
-      keyFeatures: [
-        "Customer Account Search: Query Huawei AAA by account code via SOAP/XML (QueryAAASubscriberBriefInfo); display account code, subscriber type, status with color-coded badges, and decrypted PPPoE password",
-        "Password Decryption: AES-128-CBC decryption (Node.js crypto) for Huawei-format encrypted passwords ({X,Y} prefix + IV + ciphertext hex)",
-        "LDAP/Active Directory Authentication via ldapjs-client with NextAuth.js (JWT, 10-minute session expiry) — no local password storage",
-        "RBAC: ADMIN and STAFF roles with server-side route protection and automatic redirects for unauthorized users",
-        "Admin User Management (CRUD): Full create/read/update/delete with Zod validation, paginated tables, search/filter, safeguards (prevents deleting last admin or self-deletion)",
-        "Audit Logging: Every search, login attempt, and admin action persisted to PostgreSQL with actor ID, IP, timestamp, severity (INFO/WARN/ERROR)",
-        "Data Seeding: CSV-driven bulk import (csv-parse + Prisma upsert) from corporate employee export",
-        "Performance & UX: TanStack React Query caching (5-min stale, 10-min GC), React.memo memoization, 48 reusable UI components, dark/light theme",
-        "Two SOAP integration strategies — library-based client (strong-soap) and hand-crafted XML envelope with fast-xml-parser",
-        "Transactional user deletion — prisma.$transaction to nullify log foreign keys before deleting, preserving audit history",
-      ],
-      architectureHighlights: [
-        "Two SOAP integration strategies for full control over Huawei AAA namespace structure",
-        "Defensive admin safeguards — prevents demoting/deleting last admin and blocks self-deletion",
-        "Transactional user deletion — prisma.$transaction to preserve audit history",
-        "Query caching tuned for audit correctness — retry: false to avoid duplicate audit-log entries",
-        "Production-grade config — secrets via env files, NextAuth secret, decryption key, telemetry disabled in Docker image",
-      ],
-      scaleMetrics: [
-        { label: "Frontline Staff", value: "3,000+" },
-        { label: "Searches / Day", value: "5,000+" },
-        { label: "UI Components", value: "48" },
-        { label: "Subscriber Base", value: "~60M+" },
-      ],
-      deploymentUrl: "https://pppoe.ethiotelecom.et",
     },
   },
   {
