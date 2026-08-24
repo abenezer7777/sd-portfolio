@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
-import ReactTyped from "react-typed";
 import SocialIcons from "@/components/SocialIcons";
 import ProjectCard from "@/components/ProjectCard";
+import Typewriter from "@/components/Typewriter";
 import { information, impactStats, projects } from "@/lib/data";
 
 export default function HomePage() {
@@ -21,16 +21,7 @@ export default function HomePage() {
             <h1 className="animate-fade-up font-display text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
               <span className="block">Abenezer Tamene</span>
               <span className="mt-2 block min-h-[1.2em] text-2xl font-semibold text-accent md:text-4xl">
-                <ReactTyped
-                  strings={[
-                    "Software Development Specialist",
-                    "Full-Stack Developer",
-                    "Enterprise Systems Builder",
-                  ]}
-                  typeSpeed={55}
-                  backSpeed={28}
-                  loop
-                />
+                <Typewriter />
               </span>
             </h1>
             <p className="animate-fade-up-delay mt-6 max-w-2xl text-lg leading-relaxed text-muted">
