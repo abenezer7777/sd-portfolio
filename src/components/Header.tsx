@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -35,15 +35,19 @@ export default function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  const handleThemeToggle = () => setDarkMode(!darkMode);
+  const handleMenuToggle = () => setMobileOpen(!mobileOpen);
+  const handleNavClick = () => setMobileOpen(false);
+
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md"
-      style={{
-        backgroundColor: "color-mix(in srgb, var(--background) 88%, transparent)",
-      }}
-    >
-      <nav className="container-custom flex h-16 items-center justify-between">
-        <Link href="/" className="font-display text-lg font-bold tracking-tight">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-4">
+      <nav
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border px-3 shadow-sm backdrop-blur-md md:px-4"
+        style={{
+          backgroundColor: "color-mix(in srgb, var(--card) 90%, transparent)",
+        }}
+      >
+        <Link href="/" className="px-2 font-display text-lg font-bold tracking-tight">
           Abenezer<span className="text-accent">.</span>
         </Link>
 
@@ -53,57 +57,66 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className={cn(
-                "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-accent",
-                isActive(link.href) && "text-accent"
+                "rounded-full px-3 py-1.5 text-sm font-medium transition-colors hover:text-accent",
+                isActive(link.href) && "bg-accent-soft text-accent"
               )}
             >
               {link.label}
             </Link>
           ))}
+        </div>
+
+        <div className="flex items-center gap-1">
           <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="ml-2 rounded-lg p-2 transition-colors hover:text-accent"
+            onClick={handleThemeToggle}
+            className="rounded-full p-2 transition-colors hover:text-accent"
             aria-label="Toggle theme"
           >
             {darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          <Link
+            href="/contact"
+            className="btn-primary hidden !rounded-full !px-4 !py-2 md:inline-flex"
+          >
+            Let&apos;s Talk <ArrowUpRight size={16} />
+          </Link>
+          <button
+            className="rounded-full p-2 md:hidden"
+            onClick={handleMenuToggle}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
-
-        <button
-          className="md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </nav>
 
       {mobileOpen && (
         <div
-          className="border-t md:hidden"
-          style={{ backgroundColor: "var(--background)" }}
+          className="mx-auto mt-2 max-w-6xl rounded-2xl border p-3 md:hidden"
+          style={{ backgroundColor: "var(--card)" }}
         >
-          <div className="container-custom flex flex-col gap-1 py-4">
+          <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={handleNavClick}
                 className={cn(
-                  "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:text-accent",
-                  isActive(link.href) && "text-accent"
+                  "rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:text-accent",
+                  isActive(link.href) && "bg-accent-soft text-accent"
                 )}
               >
                 {link.label}
               </Link>
             ))}
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium"
+            <Link
+              href="/contact"
+              onClick={handleNavClick}
+              className="btn-primary mt-1 justify-center !rounded-xl"
             >
-              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-              {darkMode ? "Light Mode" : "Dark Mode"}
-            </button>
+              Let&apos;s Talk <ArrowUpRight size={16} />
+            </Link>
           </div>
         </div>
       )}

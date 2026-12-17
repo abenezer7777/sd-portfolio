@@ -51,6 +51,18 @@ export default function ProjectCard({ project }: { project: Project }) {
         <h3 className="mb-1 font-display font-semibold transition-colors group-hover:text-accent">
           {project.title}
         </h3>
+        {project.highlights && project.highlights.length > 0 && (
+          <div className="mb-3 flex flex-wrap gap-1.5">
+            {project.highlights.map((highlight) => (
+              <span
+                key={highlight}
+                className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent"
+              >
+                {highlight}
+              </span>
+            ))}
+          </div>
+        )}
         <p className="mb-3 line-clamp-3 text-sm text-muted">{project.subtitle}</p>
         <div className="mb-4 flex flex-wrap gap-1.5">
           {project.techStack.slice(0, 5).map((tech) => (
@@ -86,15 +98,17 @@ export default function ProjectCard({ project }: { project: Project }) {
                 <ExternalLink size={14} /> Live
               </a>
             )}
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border p-1.5 transition-colors hover:border-accent hover:text-accent"
-              aria-label="GitHub"
-            >
-              <Github size={16} />
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border p-1.5 transition-colors hover:border-accent hover:text-accent"
+                aria-label="GitHub repository"
+              >
+                <Github size={16} />
+              </a>
+            )}
           </div>
         </div>
       </div>

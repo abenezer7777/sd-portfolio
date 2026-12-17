@@ -1,7 +1,7 @@
 import type {
   Information,
   Service,
-  Skill,
+  SkillGroup,
   Review,
   Project,
   WorkExperience,
@@ -22,12 +22,14 @@ export const information: Information = {
   nationality: "Ethiopian",
   language: "English, Amharic, Afan Oromo",
   freelanceStatus: "Available",
+  availability: "Open to full-stack roles",
+  photoUrl: "/images/profile.jpg",
   socialLinks: {
-    facebook: "https://www.facebook.com/abenezer.tamene.7",
-    twitter: "https://twitter.com/abenita77",
     linkedin: "https://www.linkedin.com/in/abenezer-tamene-a80a31184/",
     github: "https://github.com/abenezer7777",
     website: "https://www.abenezertamene.com",
+    facebook: "https://www.facebook.com/abenezer.tamene.7",
+    twitter: "https://twitter.com/abenita77",
   },
   cvfile: "/files/Abenezer_Tamene_Software_Engineering_CV.docx",
 };
@@ -60,54 +62,84 @@ export const services: Service[] = [
   },
 ];
 
-export const skills: Skill[] = [
-  { title: "TypeScript", value: 92 },
-  { title: "Next.js", value: 93 },
-  { title: "React", value: 92 },
-  { title: "NestJS", value: 88 },
-  { title: "Node.js", value: 88 },
-  { title: "PostgreSQL", value: 90 },
-  { title: "Prisma ORM", value: 90 },
-  { title: "Tailwind CSS", value: 90 },
-  { title: "shadcn/ui", value: 88 },
-  { title: "REST APIs", value: 90 },
-  { title: "SOAP/XML", value: 85 },
-  { title: "Redis", value: 80 },
-  { title: "Docker", value: 85 },
-  { title: "JWT / NextAuth", value: 88 },
-  { title: "LDAP / Active Directory", value: 85 },
-  { title: "RBAC / CASL", value: 85 },
-  { title: "TanStack Query", value: 85 },
-  { title: "React Hook Form", value: 85 },
-  { title: "Zod", value: 88 },
-  { title: "Recharts", value: 80 },
-  { title: "Leaflet", value: 80 },
-  { title: "Git / GitHub", value: 90 },
-  { title: "Jest", value: 80 },
-  { title: "ESLint / Prettier", value: 85 },
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Frontend",
+    items: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod",
+    ],
+  },
+  {
+    title: "Backend & Data",
+    items: [
+      "NestJS",
+      "Node.js",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Redis",
+      "REST APIs",
+      "SOAP/XML",
+    ],
+  },
+  {
+    title: "Integrations & Security",
+    items: [
+      "Telebirr",
+      "Fayda e-KYC",
+      "CRM/eCAF",
+      "Huawei BSS/AAA",
+      "JWT / NextAuth",
+      "LDAP / Active Directory",
+      "RBAC / CASL",
+    ],
+  },
+  {
+    title: "Tools & Delivery",
+    items: [
+      "Docker",
+      "Git / GitHub",
+      "Jest",
+      "ESLint / Prettier",
+      "Leaflet",
+      "Recharts",
+    ],
+  },
 ];
 
 export const reviews: Review[] = [
   {
     id: 1,
     content:
-      "Abenezer is an exceptional full stack developer with outstanding skills in React and Node.js. He quickly understood our requirements and delivered high-quality code for our complex web application. His communication was excellent, keeping us informed throughout the process. I highly recommend Abenezer to anyone in need of a top-notch full stack developer.",
+      "Whenever stakeholder feedback comes in, I never hesitate to take it on, because I know I can count on you to get it done seamlessly. Your work truly speaks for itself. What stood out most was how deeply you understood the business needs, and your patience, commitment, flexibility, and resilience in turning every challenge into a better solution.",
     author: {
-      name: "Adugna Bekele",
-      designation: "EvangadiTech FOUNDER, a digital marketing company.",
+      name: "Kenedi Gebremeskel",
+      designation: "Customer Journey Manager, Ethio Telecom",
     },
   },
   {
     id: 2,
     content:
-      "Abenezer is an exceptional full stack developer. He turned my startup idea into a fully functional web application with remarkable attention to detail and problem-solving skills. I highly recommend him to anyone seeking a reliable and efficient developer.",
-    author: { name: "Ashalew Gashew", designation: "Client" },
+      "Thank you for your exceptional contribution to the design, implementation, and deployment of teleSIM — Choose Your Number. Your dedication, technical expertise, and ownership produced a solution that enhances customer experience, accelerates sales, streamlines operations, and enables a seamless end-to-end digital journey.",
+    author: {
+      name: "Seid Degu",
+      designation: "Software Development Director, Ethio Telecom",
+    },
   },
   {
     id: 3,
     content:
-      "Abenezer is a highly skilled React developer and full stack developer who helped us build a custom web application for our business. He was able to take our requirements and turn them into a functional and user-friendly application that exceeded our expectations. His professionalism and communication skills were also top-notch, making the entire process seamless.",
-    author: { name: "Seife Sheferaw", designation: "Client" },
+      "Delivering teleSIM with Choose Your Number as a solo developer is a remarkable achievement, especially with integrations across CRM, eCAF, Fayda, Telebirr, ERP, and logistics. Your dedication, ownership, and ability to bring such a complex solution into production are truly commendable.",
+    author: {
+      name: "Asrar Mohammed Seid",
+      designation: "Frontend Development Manager, Ethio Telecom",
+    },
   },
 ];
 
@@ -133,8 +165,8 @@ export const projects: Project[] = [
     imageUrl: "/images/travel-esim-front-page.jpg",
     accent: "#65a30d",
     liveUrl: "https://travel-esim.ethiotelecom.et/",
-    githubUrl: "https://github.com/abenezer7777",
     featured: true,
+    highlights: ["222 sales in 15 days", "ETB 385,459"],
     detail: {
       overview:
         "A production travel eSIM platform for Ethio Telecom that lets customers browse local, regional, and global packages, pay with Telebirr, install an eSIM by QR, track usage, and top up. Includes a customer web/SuperApp client, NestJS API, and operations admin console. Live at travel-esim.ethiotelecom.et.",
@@ -220,8 +252,8 @@ export const projects: Project[] = [
     imageUrl: "/images/telesim-front-page.jpg",
     accent: "#0d9488",
     liveUrl: "https://telesim.ethiotelecom.et/",
-    githubUrl: "https://github.com/abenezer7777",
     featured: true,
+    highlights: ["344,982 customers", "ETB 13M+ revenue"],
     detail: {
       overview:
         "A full-stack telecommunications e-commerce platform that lets customers select, purchase, and activate their own mobile phone numbers (physical SIM & eSIM), with a complete operations/admin backend for stock, orders, payments, deliveries, and SIM lifecycle management. Since launch, the platform has recorded 344,982 customer registrations, 50,366 orders, and ETB 13,000,000+ in gross revenue. Live online at https://telesim.ethiotelecom.et/.",
@@ -322,8 +354,8 @@ export const projects: Project[] = [
     imageUrl: "/images/ppoe-front-page.jpg",
     accent: "#c2410c",
     liveUrl: "https://pppoe.ethiotelecom.et",
-    githubUrl: "https://github.com/abenezer7777",
     featured: true,
+    highlights: ["5,000+ daily searches", "3,000+ staff"],
     detail: {
       overview:
         "An internal Next.js 14 web application for Ethio Telecom staff to search customer broadband/PPPoE accounts by querying a Huawei AAA SOAP web service, decrypting account passwords, and managing users/audit logs — secured with LDAP (Active Directory) authentication and role-based access control. Scaled to 3,000+ frontline staff and 5,000+ searches per day at pppoe.ethiotelecom.et.",
@@ -398,7 +430,7 @@ export const projects: Project[] = [
     slug: "geofenced-attendance-system",
     title: "Geofenced Attendance Management System",
     subtitle:
-      "Enterprise geofenced attendance platform for 17,000+ Ethio Telecom employees — GPS/Haversine check-in, LDAP/AD auth, CASL ABAC (7 roles), HR sync, and automated reporting. 33 API endpoints, 13 models, 49 UI components.",
+      "Geofenced attendance for 17,000+ Ethio Telecom employees. Each day is scored against the person's work schedule or roster — office hours, shifts, rest days, and overnight duty — instead of one fixed office day.",
     techStack: [
       "Next.js 15",
       "React 19",
@@ -413,83 +445,66 @@ export const projects: Project[] = [
     imageUrl: "/images/attendance-front-page.jpg",
     accent: "#2563eb",
     liveUrl: "https://attendance.ethiotelecom.et/",
-    githubUrl: "https://github.com/abenezer7777",
     featured: true,
+    highlights: ["17,000+ employees", "Schedules & rosters"],
     detail: {
       overview:
-        "A full-stack, enterprise-grade geofenced employee attendance tracking system built for Ethio Telecom (national telecom operator), featuring GPS-based check-in/out, LDAP/Active Directory authentication, role-based access control, automated reporting, and HR-system synchronization. Accessible to 17,000+ employees.",
+        "A geofenced attendance platform for Ethio Telecom. Employees clock in at their building, and each day is compared with the hours they were actually scheduled to work. Office staff, shift teams, sales, and regional schedules can all run on the same system. Accessible to 17,000+ employees.",
       role: "Full-Stack Developer",
       techStackTable: [
         {
           layer: "Frontend",
           technologies:
-            "Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, shadcn/ui (49 components), Radix UI, MUI, Recharts, Leaflet",
+            "Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS",
         },
         {
           layer: "Backend",
           technologies:
-            "Next.js Route Handlers (33 API endpoints), Node.js cron workers (node-cron)",
+            "Next.js server routes and scheduled jobs for attendance, leave sync, and daily hour calculation",
         },
         {
           layer: "Database",
-          technologies: "PostgreSQL, Prisma ORM (14 migrations, 13 models)",
+          technologies: "PostgreSQL, Prisma ORM",
         },
         {
-          layer: "Auth & Security",
+          layer: "Auth & Access",
           technologies:
-            "NextAuth (JWT), LDAP/Active Directory, CASL ABAC, Redis-backed rate limiting",
+            "Company directory login, role-based access, and temporary delegation",
         },
         {
-          layer: "Caching/Infra",
-          technologies: "Redis (ioredis), Node Cache, Pino structured logging",
-        },
-        {
-          layer: "Data/Export",
+          layer: "Reporting",
           technologies:
-            "Zod, React Hook Form, TanStack Query, jsPDF, Excel (xlsx), CSV (papaparse)",
+            "Daily attendance, HR attendance workbook, and employee week view",
         },
         {
-          layer: "DevOps",
-          technologies:
-            "Docker (multi-stage, standalone), Docker Compose, PM2, health checks",
-        },
-        {
-          layer: "Timezone",
-          technologies:
-            "Ethiopia timezone (Africa/Addis_Ababa) via date-fns-tz",
+          layer: "Deployment",
+          technologies: "Docker, health checks, Ethiopia timezone",
         },
       ],
       keyFeatures: [
-        "GPS-based check-in/check-out using Haversine formula with configurable per-building geofence radius enforcement",
-        "Interactive Leaflet map UI for building visualization with auto-checkout and missing-checkout detection",
-        "LDAP/Active Directory integration (ethio.local domain) with fallback credentials for dev/test",
-        "7-tier role hierarchy: Admin, Chief Executive, Executive, Officer, Manager, Supervisor, Employee",
-        "CASL attribute-based access control with database-driven abilities (dynamic, not hardcoded)",
-        "Delegation system — temporary permission transfer between users with start/end dates",
-        "Daily cron job generates attendance reports with office-hours calculation (9 AM–5 PM Ethiopia time), Present/Early Leave/Absent classification with grace periods",
-        "Monthly reports with working-days calculation (excludes weekends + holidays, supports recurring holidays)",
-        "Dashboard analytics: total employees, present-today, attendance overview, department/section stats, role distribution",
-        "Audit trail tracking all report edits with old/new values, changed-by, and reason",
-        "Automated employee sync from external HR API via paginated cron job (daily at 2 AM) with retry/backoff and idempotent upserts",
-        "Leave management (9 types) and shift scheduling with effective date ranges",
-        "Organizational hierarchy: Division → Department → Section → Group with role-scoped data access",
-        "Rate limiting (Redis-backed with in-memory fallback, 10 req/min) and structured Pino logging",
+        "Clock in and out at an assigned building, by location or from the company network when the building allows it",
+        "Work schedule library for office, extended, network, regional, sales, and shift patterns, including breaks and rest days",
+        "Assign a schedule to one employee, a team, or an organization slice such as division, department, section, or group",
+        "Rosters for rotating shifts, scheduled days off, weekend duty, and overnight work that ends the next morning",
+        "My Week shows each employee the hours they are expected to work",
+        "Day overrides for compensatory off, field duty, and an approved hours correction on a single date",
+        "Attendance, late arrival, early leave, and missing hours are calculated from that day's schedule, not a fixed 9-to-5",
+        "Leave and public holidays are excluded from absence; holiday or rest-day work is kept separate",
+        "Daily attendance and HR reports, plus an audit trail when a report is corrected",
+        "Employee records stay in sync with HR, across division, department, section, and group",
       ],
       architectureHighlights: [
-        "Geofencing math — implemented Haversine great-circle distance from scratch",
-        "Timezone correctness — all calculations in Ethiopia timezone (UTC storage, local display) to avoid off-by-one errors",
-        "Dynamic authorization — abilities stored in DB, merged with delegated abilities at runtime via CASL",
-        "Resilient sync — paginated HR sync with retry, time-boxing, idempotent upserts, Promise.allSettled for partial-failure tolerance",
-        "Production Docker — multi-stage build, standalone Next.js output, non-root nextjs user, health checks, cron scripts bundled into image",
+        "A roster for a specific date overrides the normal work schedule, so a night shift is not scored as a missed office day",
+        "Organization rules apply one schedule to a whole group without editing every employee record",
+        "Overnight shifts stay on the work date they start, even when checkout is the next morning",
+        "Rest days and compensatory off expect zero hours, so they do not create an absence",
+        "Where someone may clock in stays separate from when they are expected to work",
       ],
       scaleMetrics: [
         { label: "Employees Supported", value: "17,000+" },
-        { label: "Database Models", value: "13" },
-        { label: "API Endpoints", value: "33" },
-        { label: "Migrations", value: "14" },
-        { label: "UI Components", value: "49" },
-        { label: "Role Levels", value: "7" },
-        { label: "Leave Types", value: "9" },
+        { label: "Schedule Coverage", value: "Office to 24/7" },
+        { label: "Assignment", value: "Person, team, or org" },
+        { label: "Daily Result", value: "Expected vs worked" },
       ],
       deploymentUrl: "https://attendance.ethiotelecom.et/",
     },

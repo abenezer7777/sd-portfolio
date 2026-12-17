@@ -17,6 +17,8 @@ export interface Information {
   nationality: string;
   language: string;
   freelanceStatus: string;
+  availability: string;
+  photoUrl: string;
   socialLinks: SocialLinks;
   cvfile: string;
 }
@@ -30,6 +32,11 @@ export interface Service {
 export interface Skill {
   title: string;
   value: number;
+}
+
+export interface SkillGroup {
+  title: string;
+  items: string[];
 }
 
 export interface Review {
@@ -47,8 +54,9 @@ export interface Project {
   imageUrl?: string;
   accent?: string;
   liveUrl?: string;
-  githubUrl: string;
+  githubUrl?: string;
   featured: boolean;
+  highlights?: string[];
   detail?: ProjectDetail;
 }
 

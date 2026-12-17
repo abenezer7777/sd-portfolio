@@ -72,14 +72,16 @@ export default async function ProjectDetailPage({
                 <ExternalLink size={18} /> Live Demo
               </a>
             )}
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <Github size={18} /> Source Code
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <Github size={18} /> Source Code
+              </a>
+            )}
           </div>
           {project.liveUrl && (
             <p className="mt-3 text-sm text-muted">

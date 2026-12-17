@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.abenezertamene.com"),
@@ -49,8 +50,9 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <Header />
-        <main className="min-h-[calc(100vh-4rem)] pt-16">{children}</main>
+        <main className="min-h-[calc(100vh-4rem)] pt-24">{children}</main>
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

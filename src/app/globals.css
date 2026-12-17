@@ -59,7 +59,7 @@ h4,
 
 @layer components {
   .section-padding {
-    @apply py-16 md:py-24;
+    @apply pb-16 pt-2 md:pb-24 md:pt-4;
   }
 
   .container-custom {
@@ -73,11 +73,11 @@ h4,
 
   .btn-primary {
     background-color: #0f766e;
-    @apply inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-all hover:brightness-110 hover:-translate-y-0.5;
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-all hover:brightness-110 hover:-translate-y-0.5;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition-all hover:border-[var(--accent)] hover:text-[var(--accent)] hover:-translate-y-0.5;
+    @apply inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all hover:border-[var(--accent)] hover:text-[var(--accent)] hover:-translate-y-0.5;
   }
 
   .text-accent {

@@ -17,10 +17,11 @@ export default function ProjectsPage() {
     <section className="section-padding">
       <div className="container-custom">
         <SectionTitle
-          title="Projects"
+          eyebrow="Portfolio"
+          title="Featured live projects"
           subtitle="Enterprise applications built for Ethio Telecom"
         />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {featured.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

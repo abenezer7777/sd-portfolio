@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import SectionTitle from "@/components/SectionTitle";
-import SkillBar from "@/components/SkillBar";
+import SkillGroups from "@/components/SkillGroups";
 import TimelineItem from "@/components/TimelineItem";
-import { skills, workingExperience, educationExperience } from "@/lib/data";
+import CvActions from "@/components/CvActions";
+import {
+  skillGroups,
+  workingExperience,
+  educationExperience,
+  information,
+} from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -14,18 +20,32 @@ export default function ResumePage() {
     <>
       <section className="section-padding">
         <div className="container-custom">
-          <SectionTitle title="My Skills" />
-          <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
-            {skills.map((skill) => (
-              <SkillBar key={skill.title} skill={skill} />
-            ))}
+          <div className="card mb-12 flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                Resume / CV
+              </p>
+              <h1 className="mt-2 font-display text-2xl font-bold md:text-3xl">
+                {information.name}
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm text-muted">
+                {information.title}
+              </p>
+            </div>
+            <CvActions showResumeLink={false} />
           </div>
+
+          <SectionTitle
+            eyebrow="Skills & Technologies"
+            title="Modern full-stack toolkit"
+          />
+          <SkillGroups groups={skillGroups} />
         </div>
       </section>
 
       <section className="section-padding pt-0">
         <div className="container-custom">
-          <SectionTitle title="Resume" />
+          <SectionTitle eyebrow="Experience" title="Resume" />
           <div className="grid gap-8 md:grid-cols-2">
             <div>
               <h3 className="mb-6 flex items-center gap-2 font-display text-xl font-semibold">
