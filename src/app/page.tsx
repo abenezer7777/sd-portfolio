@@ -8,7 +8,7 @@ import Typewriter from "@/components/Typewriter";
 import { information, impactStats, projects } from "@/lib/data";
 
 export default function HomePage() {
-  const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const featured = projects.filter((p) => p.featured);
 
   return (
     <>

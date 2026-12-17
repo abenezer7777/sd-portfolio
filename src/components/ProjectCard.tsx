@@ -80,10 +80,10 @@ export default function ProjectCard({ project }: { project: Project }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border p-1.5 transition-colors hover:border-accent hover:text-accent"
-                aria-label="Live demo"
+                className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition-colors hover:border-accent hover:text-accent"
+                aria-label={`Open live site ${project.liveUrl}`}
               >
-                <ExternalLink size={16} />
+                <ExternalLink size={14} /> Live
               </a>
             )}
             <a

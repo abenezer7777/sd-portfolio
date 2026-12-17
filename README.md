@@ -1,6 +1,6 @@
 # Abenezer Tamene — Portfolio
 
-Next.js 15 + TypeScript + Tailwind portfolio for Ethio Telecom enterprise work (CYON, Attendance, PPPoE).
+Next.js 15 + TypeScript + Tailwind portfolio for Ethio Telecom enterprise work (Travel eSIM, CYON, Attendance, PPPoE).
 
 ## Local development
 
@@ -34,7 +34,7 @@ No environment variables are required for this static/content portfolio.
 ## Before go-live checklist
 
 - [ ] Replace `/public/files/abenezer.pdf` with the updated 2026 CV PDF
-- [x] Project screenshots: teleSIM, Attendance, PPPoE
-- [x] Live URLs: telesim.ethiotelecom.et, attendance.ethiotelecom.et
+- [x] Project screenshots: Travel eSIM, teleSIM, Attendance, PPPoE
+- [x] Live URLs: travel-esim.ethiotelecom.et, telesim.ethiotelecom.et, attendance.ethiotelecom.et
 - [ ] Confirm GitHub repo links (enterprise repos may stay private — profile URL is fine)
-- [ ] Add CYON production URL to `liveUrl` if public
+- [x] Add CYON production URL: https://telesim.ethiotelecom.et/

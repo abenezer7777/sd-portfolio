@@ -11,12 +11,12 @@ import type {
 
 export const information: Information = {
   name: "Abenezer Tamene",
-  title: "Software Development Specialist | Full-Stack Developer",
+  title: "Software Development Specialist | Full-Stack Software Engineer",
   tagline:
-    "Full-Stack Software Development Specialist at Ethio Telecom — designing, building, and deploying production enterprise apps, including a solo-built telecom platform that served 42,000+ customers in its first 18 days.",
+    "Full-Stack Software Development Specialist at Ethio Telecom — designing, developing, integrating, and deploying production platforms, including teleSIM with 344,982 customer registrations and the live Ethio Travel eSIM platform.",
   aboutContent:
-    "Full-Stack Software Development Specialist with hands-on experience designing, building, and deploying production-grade enterprise applications. Strong in Next.js, React, TypeScript, NestJS, PostgreSQL, Prisma, enterprise integrations, authentication/authorization, and Dockerized production deployment. Combines software engineering with telecom operations and procurement experience for strong business and stakeholder understanding.",
-  phone: "+251-935990020",
+    "Full-Stack Software Development Specialist with hands-on experience designing, developing, integrating, and deploying production-grade web applications for telecom and enterprise environments. Delivered four production platforms, including a digital SIM sales and activation platform, a travel eSIM solution, a workforce attendance management system serving 17,000+ employees, and a Huawei AAA support portal handling 5,000+ daily searches. Strong expertise in Next.js, React, TypeScript, NestJS, Node.js, PostgreSQL, Prisma, enterprise integrations, payment systems, authentication, and production deployment.",
+  phone: "+251 935 990 020",
   email: "abenita.777@gmail.com",
   address: "Addis Ababa, Ethiopia",
   nationality: "Ethiopian",
@@ -29,12 +29,12 @@ export const information: Information = {
     github: "https://github.com/abenezer7777",
     website: "https://www.abenezertamene.com",
   },
-  cvfile: "/files/abenezer.pdf",
+  cvfile: "/files/Abenezer_Tamene_Software_Engineering_CV.docx",
 };
 
 export const impactStats = [
-  { label: "Customers in 18 days", value: "42,626" },
-  { label: "Gross revenue (CYON)", value: "ETB 843K+" },
+  { label: "teleSIM customers", value: "344,982" },
+  { label: "teleSIM revenue", value: "ETB 13M+" },
   { label: "Daily PPPoE searches", value: "5,000+" },
   { label: "Employees reached", value: "17,000+" },
 ];
@@ -113,11 +113,97 @@ export const reviews: Review[] = [
 
 export const projects: Project[] = [
   {
+    id: 5,
+    slug: "ethio-travel-esim",
+    title: "Ethio Travel eSIM",
+    subtitle:
+      "Live travel-eSIM platform for Ethiopian travelers — destination packages, Telebirr SuperApp checkout, QR install, usage and top-up, plus an RBAC admin console. 222 sales, ETB 385,459 revenue, and 6,748 active customers in the first 15 days.",
+    techStack: [
+      "NestJS 11",
+      "Next.js 16",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Telebirr",
+      "Airalo",
+      "Docker",
+    ],
+    imageUrl: "/images/travel-esim-front-page.jpg",
+    accent: "#65a30d",
+    liveUrl: "https://travel-esim.ethiotelecom.et/",
+    githubUrl: "https://github.com/abenezer7777",
+    featured: true,
+    detail: {
+      overview:
+        "A production travel eSIM platform for Ethio Telecom that lets customers browse local, regional, and global packages, pay with Telebirr, install an eSIM by QR, track usage, and top up. Includes a customer web/SuperApp client, NestJS API, and operations admin console. Live at travel-esim.ethiotelecom.et.",
+      role: "Full-Stack Developer",
+      techStackTable: [
+        {
+          layer: "Backend",
+          technologies:
+            "NestJS 11, TypeScript, Prisma, PostgreSQL, JWT + refresh tokens, Redis, BullMQ",
+        },
+        {
+          layer: "Customer app",
+          technologies:
+            "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Redux Toolkit, Telebirr SuperApp JSBridge",
+        },
+        {
+          layer: "Admin portal",
+          technologies:
+            "Next.js 16, React 19, TanStack Query, Recharts, permission-based route guards",
+        },
+        {
+          layer: "Integrations",
+          technologies:
+            "Telebirr Fabric payments, Airalo partner adapter, SMS OTP, Active Directory admin login",
+        },
+        {
+          layer: "Security",
+          technologies:
+            "Phone OTP, optional 2FA, hashed refresh tokens, RBAC permissions, rate limiting, audit logs",
+        },
+        {
+          layer: "DevOps",
+          technologies:
+            "Docker Compose (API, client, admin, Redis), Jest, Swagger, Prometheus queue metrics",
+        },
+      ],
+      keyFeatures: [
+        "Destination catalog: popular, local, regional, and global travel packages with eSIM device-compatibility check",
+        "Customer auth with phone OTP, optional SMS/email 2FA, and Telebirr SuperApp silent login",
+        "Telebirr checkout on web and SuperApp, with webhook handling and payment reconciliation",
+        "eSIM provisioning with QR code, Apple install URL, usage tracking, receipts, and top-up",
+        "Admin console for customers, orders, eSIMs, packages, partners, staff, roles, and audit logs",
+        "Configurable pricing: Ethio Telecom margin, excise, VAT, and NDFR with history",
+      ],
+      architectureHighlights: [
+        "Partner adapter contract so Airalo can be swapped without rewriting orders, catalog, or usage",
+        "BullMQ queues for provision, top-up, notify, usage sync, catalog sync, and payment reconcile — retries, dead-letter queues, and replay",
+        "Idempotent order keys so retries and SuperApp callbacks do not double-charge or double-provision",
+        "Dockerized API, customer app, and admin portal behind nginx for production hosting",
+      ],
+      scaleMetrics: [
+        { label: "eSIM Sales (15 days)", value: "222" },
+        { label: "Revenue (15 days)", value: "ETB 385,459" },
+        { label: "Active Customers (15 days)", value: "6,748" },
+        { label: "Prisma Models", value: "20" },
+        { label: "API Modules", value: "14" },
+        { label: "Background Queues", value: "6" },
+        { label: "Admin Areas", value: "10" },
+        { label: "Checkout Channels", value: "Web + SuperApp" },
+      ],
+      deploymentUrl: "https://travel-esim.ethiotelecom.et/",
+    },
+  },
+  {
     id: 1,
     slug: "telesim-choose-your-own-number",
     title: "teleSIM (Choose Your Own Number)",
     subtitle:
-      "Solo-built telecom e-commerce & SIM/eSIM activation platform integrating Telebirr, CRM/eCAF, Fayda e-KYC, and Huawei BSS. 42,626 customers and ETB 843K+ revenue in the first 18 days across 30 retail locations.",
+      "Live at telesim.ethiotelecom.et. Telecom e-commerce and SIM/eSIM activation platform integrating Telebirr, CRM/eCAF, Fayda e-KYC, and Huawei BSS. Since launch: 344,982 customer registrations, 50,366 orders, and ETB 13,000,000+ gross revenue.",
     techStack: [
       "NestJS 11",
       "Next.js 15",
@@ -138,8 +224,8 @@ export const projects: Project[] = [
     featured: true,
     detail: {
       overview:
-        "A full-stack telecommunications e-commerce platform that lets customers select, purchase, and activate their own mobile phone numbers (physical SIM & eSIM), with a complete operations/admin backend for stock, orders, payments, deliveries, and SIM lifecycle management. Built and shipped end-to-end as a solo developer. Live at telesim.ethiotelecom.et.",
-      role: "Solo Full-Stack Developer",
+        "A full-stack telecommunications e-commerce platform that lets customers select, purchase, and activate their own mobile phone numbers (physical SIM & eSIM), with a complete operations/admin backend for stock, orders, payments, deliveries, and SIM lifecycle management. Since launch, the platform has recorded 344,982 customer registrations, 50,366 orders, and ETB 13,000,000+ in gross revenue. Live online at https://telesim.ethiotelecom.et/.",
+      role: "Full-Stack Developer",
       techStackTable: [
         {
           layer: "Backend",
@@ -205,17 +291,14 @@ export const projects: Project[] = [
         "Dockerized both services with multi-stage builds and compose orchestration",
       ],
       scaleMetrics: [
-        { label: "Registered Customers (18 days)", value: "42,626" },
-        { label: "Fayda e-KYC Verifications", value: "66,974" },
-        { label: "Orders", value: "3,701" },
-        { label: "Gross Revenue", value: "ETB 843,475" },
+        { label: "Customer Registrations", value: "344,982" },
+        { label: "Orders", value: "50,366" },
+        { label: "Gross Revenue", value: "ETB 13M+" },
         { label: "Retail Locations", value: "30" },
         { label: "Active Personnel", value: "158" },
         { label: "Backend Modules", value: "30+" },
-        { label: "Prisma Models", value: "25+" },
         { label: "Admin Console Modules", value: "20+" },
         { label: "Languages", value: "6" },
-        { label: "SIM / eSIM Inventory", value: "25,406" },
       ],
       deploymentUrl: "https://telesim.ethiotelecom.et/",
     },
@@ -433,7 +516,7 @@ export const workingExperience: WorkExperience[] = [
     position: "Software Development Specialist — Full-Stack Development",
     company: "Ethio Telecom",
     details:
-      "Delivered a solo full-stack telecom e-commerce platform to production within 18 days (42,626 registrations, ETB 843,475 revenue). Architected integrations across Telebirr, CRM/eCAF, Fayda e-KYC, Huawei BSS/AAA, ERP, LDAP/AD, and logistics across three production apps. Owned end-to-end delivery: architecture, frontend, backend, database, security, Dockerized deployment, and post-launch maintenance.",
+      "Developed and launched TeleSIM (Choose Your Own Number). Since launch, the platform has recorded 344,982 customer registrations, 50,366 orders, and ETB 13,000,000+ in gross revenue. Developed and launched Ethio Travel eSIM. Delivered a PPPoE/AAA portal used by 3,000+ staff for 5,000+ daily searches and a geofenced attendance platform serving 17,000+ employees. Worked with payment, KYC, CRM, and network stakeholders to integrate Telebirr, Fayda e-KYC, CRM/eCAF, and Huawei BSS/AAA. Owned end-to-end delivery across architecture, frontend and backend development, database design, integrations, security, Docker deployment, and post-launch support.",
   },
   {
     id: 2,
@@ -441,7 +524,7 @@ export const workingExperience: WorkExperience[] = [
     position: "Procurement Support Specialist",
     company: "Ethio Telecom",
     details:
-      "Provided administrative and technical support to the Procurement Department. Researched and qualified suppliers, prepared and issued purchase orders, tracked shipments, and supported supplier relationship management.",
+      "Provided administrative and technical procurement support, including supplier research and qualification, purchase orders, shipment tracking, and supplier relationship coordination.",
   },
   {
     id: 3,
@@ -449,23 +532,23 @@ export const workingExperience: WorkExperience[] = [
     position: "Sourcing Administrator",
     company: "Ethio Telecom",
     details:
-      "Managed cost-effective and reliable sourcing of goods and services for internal and external customers. Developed tender documents, coordinated tender processes, managed evaluation of supplier offers, and supported supplier negotiations.",
+      "Managed sourcing and tender activities, including tender documentation, supplier evaluation, approvals, negotiations, and compliant purchasing processes.",
   },
   {
     id: 4,
     year: "Feb 2015 - Aug 2019",
-    position: "Data Encoder and Customer Filing Agent",
+    position: "Data Encoder & Customer Filing Agent",
     company: "Ethio Telecom",
     details:
-      "Entered, verified, corrected, and maintained customer data and records; processed customer orders and supported accurate database and file management.",
+      "Supported data entry, customer information processing, and customer-file management.",
   },
   {
     id: 5,
     year: "Mar 2010 - Feb 2015",
-    position: "IT Professional",
+    position: "IT Professional — Health Management Information System (HMIS)",
     company: "Shenan Gibe Hospital",
     details:
-      "Managed technology infrastructure and technical support, maintained system security and privacy, and contributed to the design, development, implementation, and maintenance of the organization's HMIS.",
+      "Provided IT support for hospital information systems and HMIS-related operations.",
   },
 ];
 
@@ -497,7 +580,7 @@ export const educationExperience: EducationExperience[] = [
 ];
 
 export const contactInfo: ContactInfo = {
-  phoneNumbers: ["+251-935990020"],
+  phoneNumbers: ["+251 935 990 020"],
   emailAddress: ["abenita.777@gmail.com"],
   address: "Addis Ababa, Ethiopia",
 };

@@ -81,6 +81,19 @@ export default async function ProjectDetailPage({
               <Github size={18} /> Source Code
             </a>
           </div>
+          {project.liveUrl && (
+            <p className="mt-3 text-sm text-muted">
+              Live online:{" "}
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-accent hover:underline"
+              >
+                {project.liveUrl.replace("https://", "")}
+              </a>
+            </p>
+          )}
         </header>
 
         {project.imageUrl && (

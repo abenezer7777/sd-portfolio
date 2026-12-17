@@ -37,7 +37,7 @@ export default function AboutPage() {
                 I take ownership across frontend, backend, architecture,
                 database design, integrations, security, and production
                 deployment — shipping systems that serve thousands of employees
-                and tens of thousands of customers.
+                and hundreds of thousands of customers.
               </p>
               <a href={information.cvfile} className="btn-primary mt-2" download>
                 Download CV <Download size={18} />
