@@ -14,7 +14,11 @@ export default function CvActions({
           <FileText size={18} /> View Resume
         </Link>
       )}
-      <a href={information.cvfile} className="btn-primary" download>
+      <a
+        href={information.cvfile}
+        className="btn-primary"
+        download="Abenezer_Tamene_Software_Engineering_CV.pdf"
+      >
         <Download size={18} /> Download CV
       </a>
     </div>

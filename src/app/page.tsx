@@ -49,7 +49,7 @@ export default function HomePage() {
                   <a
                     href={information.cvfile}
                     className="btn-secondary whitespace-nowrap"
-                    download
+                    download="Abenezer_Tamene_Software_Engineering_CV.pdf"
                   >
                     Download CV <Download size={18} />
                   </a>

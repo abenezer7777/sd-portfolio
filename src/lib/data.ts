@@ -31,7 +31,7 @@ export const information: Information = {
     facebook: "https://www.facebook.com/abenezer.tamene.7",
     twitter: "https://twitter.com/abenita77",
   },
-  cvfile: "/files/Abenezer_Tamene_Software_Engineering_CV.docx",
+  cvfile: "/files/Abenezer_Tamene_Software_Engineering_CV.pdf",
 };
 
 export const impactStats = [
